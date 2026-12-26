@@ -1,3 +1,19 @@
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+// Open lightbox when a zoomable image is clicked
+document.querySelectorAll('.zoomable').forEach(img => {
+  img.addEventListener('click', () => {
+    lightboxImg.src = img.src;
+    lightbox.style.display = 'flex';
+  });
+});
+
+// Close lightbox when clicked
+lightbox.addEventListener('click', () => {
+  lightbox.style.display = 'none';
+});
+
 async function loadCharacter() {
     const params = new URLSearchParams(window.location.search);
 
